@@ -8,7 +8,7 @@ export interface OptionsRequest extends RequestInit {
 }
 
 export const apiFetch = async (endpoint: string, options: OptionsRequest) => {
-   const url = `${process.env.REACT_APP_HOST}${endpoint}`;
+   const url = `${process.env.REACT_APP_API_URL}${endpoint}`;
    const headers = {
       'Content-Type': 'application/json',
       ...options.headers,
