@@ -5,5 +5,5 @@ export type User = {
   password: string;
   document: string;
   phone: string;
-  role: "admin" | "user";
+  role?: "admin" | "user";
 };

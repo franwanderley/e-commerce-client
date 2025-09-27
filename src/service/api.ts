@@ -2,6 +2,7 @@
 
 import { FilterProduct } from '@/types/FilterProduct';
 import { Product } from '@/types/Product';
+import { User } from '@/types/User';
 
 export interface OptionsRequest extends RequestInit {
    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS';
@@ -52,3 +53,19 @@ export const createProduct = async (data: Product) => {
       body: JSON.stringify(data),
    });
 };
+
+export const registerUser = async (data: User) => {
+   return apiFetch('/users', {
+      method: 'POST',
+      body: JSON.stringify(data),
+   });
+};
+
+export const loginUser = async (email: string, password: string) => {
+   return apiFetch('/auth', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+   });
+}
+
+
