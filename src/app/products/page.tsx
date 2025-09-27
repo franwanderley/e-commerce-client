@@ -1,0 +1,86 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Product } from '@/types/Product';
+import { getAllProducts, deleteProduct } from '@/service/api';
+import withAuth from '@/service/withAuth';
+import ProductTable from '@/components/ProductTable';
+import ProductAdminModal from '@/components/ProductAdminModal';
+
+function ProductsPage() {
+   const [products, setProducts] = useState<Product[]>([]);
+   const [isModalOpen, setIsModalOpen] = useState(false);
+   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+
+   const fetchProducts = async () => {
+      try {
+         const { data } = await getAllProducts({ page: 1, limit: 100 });
+         setProducts(data);
+      } catch (error) {
+         console.error('Falha ao buscar produtos:', error);
+         alert('Não foi possível carregar os produtos.');
+      }
+   };
+
+   useEffect(() => {
+      fetchProducts();
+   }, []);
+
+   const handleCreate = () => {
+      setEditingProduct(null);
+      setIsModalOpen(true);
+   };
+
+   const handleEdit = (product: Product) => {
+      setEditingProduct(product);
+      setIsModalOpen(true);
+   };
+
+   const handleDelete = async (productId: string) => {
+      if (window.confirm('Tem certeza que deseja excluir este produto?')) {
+         const token = localStorage.getItem('authToken');
+         if (!token) return;
+
+         try {
+            await deleteProduct(productId, token);
+            alert('Produto excluído com sucesso!');
+            fetchProducts();
+         } catch (error) {
+            console.error('Falha ao excluir produto:', error);
+            alert('Ocorreu um erro ao excluir o produto.');
+         }
+      }
+   };
+
+   const handleModalClose = () => {
+      setIsModalOpen(false);
+      fetchProducts();
+   };
+
+   return (
+      <main className="container mx-auto p-4">
+         <div className="mb-8 flex items-center justify-between">
+            <h1 className="text-3xl font-bold">Gerenciar Produtos</h1>
+            <button
+               onClick={handleCreate}
+               className=" cursor-pointer rounded-md bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+            >
+               Criar Produto
+            </button>
+         </div>
+         <ProductTable
+            products={products}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
+         />
+         {isModalOpen && (
+            <ProductAdminModal
+               product={editingProduct}
+               onClose={handleModalClose}
+            />
+         )}
+      </main>
+   );
+}
+
+export default withAuth(ProductsPage);

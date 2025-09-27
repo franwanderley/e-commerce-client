@@ -1,15 +1,33 @@
-import { Product } from "@/types/Product";
+import { Product } from '@/types/Product';
+import { ShoppingCart } from '../../public/shopping-cart';
 
 export const ProductCard = ({ product }: { product: Product }) => {
    return (
-      <div key={product.id} className="border rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-         <img src={product.image} alt={product.name} className="w-full h-48 object-cover" />
+      <div
+         key={product.id}
+         className="group relative overflow-hidden rounded-lg border shadow-lg transition-shadow duration-300 hover:shadow-xl"
+      >
+         <div className="relative">
+            <img
+               src={product.image}
+               alt={product.name}
+               className="h-48 w-full object-cover"
+            />
+            <div className="bg-opacity-40 absolute inset-0 flex items-center justify-center bg-black opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+               <button className="cursor-pointer rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200">
+                  <ShoppingCart className="h-6 w-6" />
+               </button>
+            </div>
+         </div>
          <div className="p-4">
-            <h2 className="text-xl font-semibold mb-2">{product.name}</h2>
-            <p className="text-gray-700 font-bold">
-               {product.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+            <h2 className="mb-2 text-xl font-semibold">{product.name}</h2>
+            <p className="font-bold text-gray-700">
+               {product.price.toLocaleString('pt-BR', {
+                  style: 'currency',
+                  currency: 'BRL',
+               })}
             </p>
          </div>
       </div>
    );
-}
+};

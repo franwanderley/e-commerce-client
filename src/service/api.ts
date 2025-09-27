@@ -29,7 +29,7 @@ export const apiFetch = async (endpoint: string, options: OptionsRequest) => {
          );
       }
 
-      return await response.json();
+      return response.status !== 204 && await response.json();
    } catch (error) {
       console.error('API request failed:', error);
       throw error;
@@ -47,10 +47,32 @@ export const getAllProducts = async (filter: FilterProduct) => {
    return apiFetch(`/products?${queryParams.toString()}`, { method: 'GET' });
 };
 
-export const createProduct = async (data: Product) => {
+export const createProduct = async (data: Product, token: string) => {
    return apiFetch('/products', {
       method: 'POST',
+      headers: {
+         Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(data),
+   });
+};
+
+export const updateProduct = async (id: string, data: Product, token: string) => {
+   return apiFetch(`/products/${id}`, {
+      method: 'PUT',
+      headers: {
+         Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
+   });
+};
+
+export const deleteProduct = async (id: string, token: string) => {
+   return apiFetch(`/products/${id}`, {
+      method: 'DELETE',
+      headers: {
+         Authorization: `Bearer ${token}`,
+      },
    });
 };
 

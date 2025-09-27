@@ -18,8 +18,8 @@ export function LoginModal({ isModalOpen, setIsModalOpen }: LoginModalProps) {
          const email = formData.get('email') as string;
          const password = formData.get('password') as string;
 
-         const token = await loginUser(email, password);
-         console.log('Token recebido:', token);
+         const response = await loginUser(email, password);
+         localStorage.setItem('authToken', response.access_token); 
          alert('Login realizado com sucesso!');
          handleClose();
       } catch (error) {
