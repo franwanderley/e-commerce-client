@@ -7,12 +7,8 @@ import { LoginModal } from './LoginModal';
 import { RegisterModal } from './RegisterModal';
 import CartModal from './CartModal';
 import { ShoppingCart } from '../../public/ShoppingCart';
+import { UserAuth } from '@/types/UserAuth';
 
-interface UserAuth {
-   id: string;
-   role: 'user' | 'admin';
-   access_token: string;
-}
 
 export default function Header() {
    const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
@@ -24,7 +20,7 @@ export default function Header() {
    useEffect(() => {
       const data = JSON.parse(localStorage.getItem('authToken') || 'null');
       setUser(data);
-   }, [isLoginModalOpen]);
+   }, [isLoginModalOpen, totalItems]);
 
    const handleLogout = () => {
       localStorage.removeItem('authToken');

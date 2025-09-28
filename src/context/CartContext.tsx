@@ -2,24 +2,26 @@
 
 import { Product } from '@/types/Product';
 import {
+   createShoppingCart,
+   getShoppingCart,
+   updateShoppingCart,
+} from '@/service/api';
+import { UserAuth } from '@/types/UserAuth';
+import {
    createContext,
    useState,
    useContext,
    ReactNode,
    useCallback,
    useMemo,
+   useEffect,
 } from 'react';
 
-export interface CartItem extends Product {
-   quantity: number;
-}
-
 interface CartContextType {
-   cart: CartItem[];
+   cart: Product[];
    addToCart: (product: Product) => void;
-   removeFromCart: (productId: string | undefined) => void;
-   increaseQuantity: (productId: string | undefined) => void;
-   decreaseQuantity: (productId: string | undefined) => void;
+   removeFromCart: (productId: string) => void;
+   finishCart: () => void;
    totalItems: number;
    totalPrice: number;
 }
@@ -27,67 +29,129 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-   const [cart, setCart] = useState<CartItem[]>([]);
+   const [cart, setCart] = useState<Product[]>([]);
+   const [cartId, setCartId] = useState<string | null>(null);
+   const [userAuth, setUserAuth] = useState<UserAuth | null>(null);
 
-   const addToCart = useCallback((product: Product) => {
-      const data = JSON.parse(localStorage.getItem('authToken') || '{}');
-      if (!data || !data.access_token) {
-         alert('Você precisa estar logado para adicionar produtos ao carrinho.');
-         return;
+   useEffect(() => {
+      const data = localStorage.getItem('authToken');
+      if (data) {
+         const parsedUser: UserAuth = JSON.parse(data);
+         setUserAuth(parsedUser);
+         fetchCart(parsedUser.id, parsedUser.access_token);
       }
-      setCart((prevCart) => {
-         const existingItem = prevCart.find((item) => item.id === product.id);
-         if (existingItem) {
-            return prevCart.map((item) =>
-               item.id === product.id
-                  ? { ...item, quantity: item.quantity + 1 }
-                  : item
-            );
+   }, []);
+
+   useEffect(() => {
+      const handler = setTimeout(() => {
+         if (userAuth && (cart.length > 0 || (cart.length === 0 && cartId !== null))) {
+            syncCart(cart);
          }
-         return [...prevCart, { ...product, quantity: 1 }];
-      });
-   }, []);
+      }, 500);
 
-   const removeFromCart = useCallback((productId: string | undefined) => {
-      setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
-   }, []);
+      return () => {
+         clearTimeout(handler);
+      };
+   }, [cart, userAuth, cartId]);
 
-   const increaseQuantity = useCallback((productId: string | undefined) => {
-      setCart((prevCart) =>
-         prevCart.map((item) =>
-            item.id === productId
-               ? { ...item, quantity: item.quantity + 1 }
-               : item,
-         ),
-      );
-   }, []);
+   const fetchCart = async (userId: string, token: string) => {
+      try {
+         if (!userId || !token) return;
+         const shoppingCart = await getShoppingCart(userId, token);
+         setCart(shoppingCart.products);
+         setCartId(shoppingCart.id);
+      } catch (error) {
+         console.error('Falha ao buscar carrinho:', error);
+      }
+   };
 
-   const decreaseQuantity = useCallback((productId: string | undefined) => {
-      setCart((prevCart) =>
-         prevCart
-            .map((item) =>
-               item.id === productId
-                  ? { ...item, quantity: item.quantity - 1 }
-                  : item,
-            )
-            .filter((item) => item.quantity > 0),
-      );
-   }, []);
+   const syncCart = useCallback(async (updatedCart: Product[]) => {
+      if (!userAuth) return;
+      const { id: userId, access_token } = userAuth;
 
-   const totalItems = useMemo(
-      () => cart.reduce((sum, item) => sum + item.quantity, 0),
-      [cart],
+      const productIds = updatedCart.reduce<string[]>((ids, item) => item.id ? [...ids, item.id] : ids,[]);
+
+      try {
+         if (cartId) {
+            await updateShoppingCart(
+               cartId,
+               { productIds, userId, isFinish: false },
+               access_token
+            );
+         } else {
+            const newCart = await createShoppingCart(
+               { userId, productIds, isFinish: false },
+               access_token
+            );
+            setCartId(newCart.id);
+         }
+      } catch (error) {
+         console.error('Falha ao sincronizar carrinho:', error);
+      }
+   }, [userAuth, cartId]);
+
+   const addToCart = useCallback(
+      (product: Product) => {
+         if (!userAuth) {
+            alert(
+               'Você precisa estar logado para adicionar produtos ao carrinho.'
+            );
+            return;
+         }
+         setCart((prevCart) => {
+            const existingItem = prevCart.find((item) => item.id === product.id);
+            if (existingItem) {
+               alert(`${product.name} já está no carrinho.`);
+               return prevCart;
+            }
+            return [...prevCart, product];
+         });
+         alert(`${product.name} foi adicionado ao carrinho!`); // TODO: Melhorar isso com um toast
+      },
+      [userAuth]
    );
 
+   const removeFromCart = (productId: string) => {
+      setCart((prevCart) => prevCart.filter((item) => item.id !== productId));
+   };
+
+   const finishCart = async () => {
+      if (!userAuth || !cartId) return;
+      const { id: userId, access_token } = userAuth;
+      const productIds = cart.reduce<string[]>((ids, item) => item.id ? [...ids, item.id] : ids, []);
+      
+      try {
+         await updateShoppingCart(
+            cartId,
+            { userId, productIds, isFinish: true },
+            access_token
+         );
+         setCart([]);
+         alert('Compra finalizada com sucesso!');
+         setCartId(null);
+      } catch (error) {
+         console.error('Falha ao finalizar compra:', error);
+         alert('Erro ao finalizar compra. Tente novamente.');
+      }
+   };
+
+   const totalItems = cart.length;
+
    const totalPrice = useMemo(
-      () =>
-         cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-      [cart],
+      () => cart.reduce((sum, item) => sum + item.price, 0),
+      [cart]
    );
 
    return (
       <CartContext.Provider
-         value={{ cart, addToCart, removeFromCart, increaseQuantity, decreaseQuantity, totalItems, totalPrice }}
+         value={{
+            cart,
+            addToCart,
+            removeFromCart,
+            finishCart,
+            totalItems,
+            totalPrice,
+         }}
       >
          {children}
       </CartContext.Provider>

@@ -2,6 +2,7 @@
 
 import { FilterProduct } from '@/types/FilterProduct';
 import { Product } from '@/types/Product';
+import { ShoppingCart } from '@/types/ShoppingCart';
 import { User } from '@/types/User';
 
 export interface OptionsRequest extends RequestInit {
@@ -104,8 +105,7 @@ export const getShoppingCart = async (userId: string, token: string) => {
 };
 
 export const createShoppingCart = async (
-   userId: string,
-   productIds: string[],
+   data: { userId: string; productIds: string[], isFinish: boolean },
    token: string
 ) => {
    return apiFetch('/shopping-carts', {
@@ -113,6 +113,20 @@ export const createShoppingCart = async (
       headers: {
          Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ userId, productIds }),
+      body: JSON.stringify(data),
+   });
+};
+
+export const updateShoppingCart = async (
+   id: string,
+   data: { productIds: string[], userId: string, isFinish: boolean },
+   token: string
+) => {
+   return apiFetch(`/shopping-carts/${id}`, {
+      method: 'PUT',
+      headers: {
+         Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(data),
    });
 };

@@ -11,13 +11,7 @@ interface CartModalProps {
 }
 
 export default function CartModal({ isOpen, setIsOpen }: CartModalProps) {
-   const {
-      cart,
-      removeFromCart,
-      increaseQuantity,
-      decreaseQuantity,
-      totalPrice,
-   } = useCart();
+   const { cart, removeFromCart, totalPrice, finishCart } = useCart();
 
    return (
       <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
@@ -50,23 +44,8 @@ export default function CartModal({ isOpen, setIsOpen }: CartModalProps) {
                               })}
                            </p>
                         </div>
-                        <div className="flex items-center gap-2">
-                           <button
-                              onClick={() => decreaseQuantity(item.id)}
-                              className="h-6 w-6 cursor-pointer rounded-full bg-gray-200 text-lg font-bold hover:bg-gray-300"
-                           >
-                              -
-                           </button>
-                           <span>{item.quantity}</span>
-                           <button
-                              onClick={() => increaseQuantity(item.id)}
-                              className="h-6 w-6 cursor-pointer rounded-full bg-gray-200 text-lg font-bold hover:bg-gray-300"
-                           >
-                              +
-                           </button>
-                        </div>
                         <button
-                           onClick={() => removeFromCart(item.id)}
+                           onClick={() => item?.id && removeFromCart(item.id)}
                            className="cursor-pointer text-red-500 hover:text-red-700"
                         >
                            <Delete className="h-5 w-5" />
@@ -84,7 +63,10 @@ export default function CartModal({ isOpen, setIsOpen }: CartModalProps) {
                         })}
                      </span>
                   </div>
-                  <button className="mt-4 w-full cursor-pointer rounded-md bg-blue-600 py-2 text-white transition-colors hover:bg-blue-700">
+                  <button 
+                     className="mt-4 w-full cursor-pointer rounded-md bg-blue-600 py-2 text-white transition-colors hover:bg-blue-700"
+                     onClick={finishCart}
+                  >
                      Finalizar Compra
                   </button>
                </div>
