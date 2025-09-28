@@ -31,8 +31,8 @@ export default function ProductAdminModal({
    }, [product]);
 
    const handleSubmit = async (formData: FormData) => {
-      const token = localStorage.getItem('authToken');
-      if (!token) return;
+      const data = JSON.parse(localStorage.getItem('authToken') || '{}');
+      if (!data) return;
 
       const productData = {
          name: formData.get('name') as string,
@@ -42,10 +42,10 @@ export default function ProductAdminModal({
 
       try {
          if (product && product.id) {
-            await updateProduct(product.id, productData, token);
+            await updateProduct(product.id, productData, data.access_token);
             alert('Produto atualizado com sucesso!');
          } else {
-            await createProduct(productData, token);
+            await createProduct(productData, data.access_token);
             alert('Produto criado com sucesso!');
          }
          onClose();

@@ -9,8 +9,8 @@ const withAuth = <P extends object>(WrappedComponent: ComponentType<P>) => {
       const router = useRouter();
 
       useEffect(() => {
-         const token = localStorage.getItem('authToken');
-         if (!token) {
+         const data = JSON.parse(localStorage.getItem('authToken') || '{}');
+         if (!data || data.role !== 'admin') {
             alert('Acesso negado. Por favor, faça login.');
             router.push('/');
          } else {

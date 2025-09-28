@@ -38,11 +38,11 @@ function ProductsPage() {
 
    const handleDelete = async (productId: string) => {
       if (window.confirm('Tem certeza que deseja excluir este produto?')) {
-         const token = localStorage.getItem('authToken');
-         if (!token) return;
+         const data = JSON.parse(localStorage.getItem('authToken') || '{}');
+         if (!data?.access_token) return;
 
          try {
-            await deleteProduct(productId, token);
+            await deleteProduct(productId, data.access_token);
             alert('Produto excluído com sucesso!');
             fetchProducts();
          } catch (error) {
