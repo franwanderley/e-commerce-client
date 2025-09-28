@@ -2,22 +2,33 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { useCart } from '@/context/CartContext';
 import { LoginModal } from './LoginModal';
 import { RegisterModal } from './RegisterModal';
+import CartModal from './CartModal';
+import { ShoppingCart } from '../../public/ShoppingCart';
+
+interface UserAuth {
+   id: string;
+   role: 'user' | 'admin';
+   access_token: string;
+}
 
 export default function Header() {
    const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-   const [isAuthenticated, setIsAuthenticated] = useState(false);
+   const [user, setUser] = useState<UserAuth>();
+   const [isCartModalOpen, setIsCartModalOpen] = useState(false);
+   const { totalItems } = useCart();
 
    useEffect(() => {
-      const token = localStorage.getItem('authToken');
-      setIsAuthenticated(!!token);
+      const data = JSON.parse(localStorage.getItem('authToken') || 'null');
+      setUser(data);
    }, [isLoginModalOpen]);
 
    const handleLogout = () => {
       localStorage.removeItem('authToken');
-      setIsAuthenticated(false);
+      setUser(undefined);
       window.location.href = '/';
    };
 
@@ -29,6 +40,19 @@ export default function Header() {
             </Link>
             <nav>
                <ul className="flex items-center space-x-6">
+                  <li className="relative">
+                     <button
+                        onClick={() => setIsCartModalOpen(true)}
+                        className="relative cursor-pointer text-gray-600 transition-colors hover:text-gray-900"
+                     >
+                        <ShoppingCart className="h-6 w-6" />
+                        {totalItems > 0 && (
+                           <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs text-white">
+                              {totalItems}
+                           </span>
+                        )}
+                     </button>
+                  </li>
                   <li>
                      <Link
                         href="/"
@@ -37,16 +61,24 @@ export default function Header() {
                         Home
                      </Link>
                   </li>
-                  {isAuthenticated ? (
+                  {user ? (
                      <>
+                        {user.role === 'admin' && (
+                           <li>
+                              <Link
+                                 href="/products"
+                                 className="text-gray-600 transition-colors hover:text-gray-900"
+                              >
+                                 produtos
+                              </Link>
+                           </li>
+                        )}
                         <li>
-                           <Link href="/products" className="text-gray-600 transition-colors hover:text-gray-900">
-                              produtos
-                           </Link>
-                        </li>
-                        <li>
-                           Admin 
-                           <button onClick={handleLogout} className="cursor-pointer rounded-md bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700" >
+                           Admin
+                           <button
+                              onClick={handleLogout}
+                              className="cursor-pointer rounded-md bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700"
+                           >
                               Sair
                            </button>
                         </li>
@@ -82,6 +114,7 @@ export default function Header() {
             isModalOpen={isLoginModalOpen}
             setIsModalOpen={setIsLoginModalOpen}
          />
+         <CartModal isOpen={isCartModalOpen} setIsOpen={setIsCartModalOpen} />
       </header>
    );
 }

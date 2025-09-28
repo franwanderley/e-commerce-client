@@ -1,6 +1,6 @@
 import { SVGProps } from 'react';
 
-export const ShoppingCart = (props: SVGProps<SVGSVGElement>) => (
+export const AddShoppingCart = (props: SVGProps<SVGSVGElement>) => (
    <svg
       version="1.1"
       id="_x32_"

@@ -1,5 +1,7 @@
+import { Product } from "./Product";
+
 export type ShoppingCart = {
   userId: string;
-  products: { productId: string; quantity: number }[];
+  products: Product[];
   isFinish: boolean;
 };
