@@ -22,10 +22,6 @@ function ProductsPage() {
       }
    };
 
-   useEffect(() => {
-      fetchProducts();
-   }, []);
-
    const handleCreate = () => {
       setEditingProduct(null);
       setIsModalOpen(true);
@@ -56,6 +52,10 @@ function ProductsPage() {
       setIsModalOpen(false);
       fetchProducts();
    };
+
+   useEffect(() => {
+      fetchProducts();
+   }, []);
 
    return (
       <main className="container mx-auto p-4">

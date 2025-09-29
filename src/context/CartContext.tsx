@@ -33,27 +33,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
    const [cartId, setCartId] = useState<string | null>(null);
    const [userAuth, setUserAuth] = useState<UserAuth | null>(null);
 
-   useEffect(() => {
-      const data = localStorage.getItem('authToken');
-      if (data) {
-         const parsedUser: UserAuth = JSON.parse(data);
-         setUserAuth(parsedUser);
-         fetchCart(parsedUser.id, parsedUser.access_token);
-      }
-   }, []);
-
-   useEffect(() => {
-      const handler = setTimeout(() => {
-         if (userAuth && (cart.length > 0 || (cart.length === 0 && cartId !== null))) {
-            syncCart(cart);
-         }
-      }, 500);
-
-      return () => {
-         clearTimeout(handler);
-      };
-   }, [cart, userAuth, cartId]);
-
    const fetchCart = async (userId: string, token: string) => {
       try {
          if (!userId || !token) return;
@@ -141,6 +120,27 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       () => cart.reduce((sum, item) => sum + item.price, 0),
       [cart]
    );
+
+   useEffect(() => {
+      const data = localStorage.getItem('authToken');
+      if (data) {
+         const parsedUser: UserAuth = JSON.parse(data);
+         setUserAuth(parsedUser);
+         fetchCart(parsedUser.id, parsedUser.access_token);
+      }
+   }, []);
+
+   useEffect(() => {
+      const handler = setTimeout(() => {
+         if (userAuth && (cart.length > 0 || (cart.length === 0 && cartId !== null))) {
+            syncCart(cart);
+         }
+      }, 500);
+
+      return () => {
+         clearTimeout(handler);
+      };
+   }, [cart, userAuth, cartId, syncCart]);
 
    return (
       <CartContext.Provider

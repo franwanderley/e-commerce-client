@@ -19,11 +19,6 @@ export default function Header() {
    const [isCartModalOpen, setIsCartModalOpen] = useState(false);
    const { totalItems } = useCart();
 
-   useEffect(() => {
-      const data = JSON.parse(localStorage.getItem('authToken') || 'null');
-      setUser(data);
-   }, [isLoginModalOpen, totalItems]);
-
    const handleLogout = () => {
       localStorage.removeItem('authToken');
       setUser(undefined);
@@ -99,6 +94,11 @@ export default function Header() {
          )}
       </>
    );
+
+   useEffect(() => {
+      const data = JSON.parse(localStorage.getItem('authToken') || 'null');
+      setUser(data);
+   }, [isLoginModalOpen, totalItems]);
 
    return (
       <header className="sticky top-0 z-40 bg-white shadow-md">

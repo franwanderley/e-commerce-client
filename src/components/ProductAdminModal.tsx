@@ -19,13 +19,6 @@ export default function ProductAdminModal({
    const [price, setPrice] = useState('');
    const [image, setImage] = useState('');
 
-   useEffect(() => {
-      if (product) {
-         setName(product.name);
-         setPrice(String(product.price));
-         setImage(product.image);
-      }
-   }, [product]);
 
    const handleSubmit = async (formData: FormData) => {
       const data = JSON.parse(localStorage.getItem('authToken') || '{}');
@@ -55,6 +48,14 @@ export default function ProductAdminModal({
          );
       }
    };
+
+   useEffect(() => {
+      if (product) {
+         setName(product.name);
+         setPrice(String(product.price));
+         setImage(product.image);
+      }
+   }, [product]);
 
    return (
       <Modal isOpen={true} setIsOpen={() => onClose()}>
