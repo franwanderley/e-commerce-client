@@ -56,7 +56,7 @@ export default async function Home({
                   name="name"
                   placeholder="Nome do produto"
                   defaultValue={searchParams?.name || ''}
-                  className="w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="input-base"
                />
                <input
                   type="number"
@@ -64,7 +64,7 @@ export default async function Home({
                   placeholder="Preço Mín."
                   defaultValue={searchParams?.minPrice || ''}
                   step="0.01"
-                  className="w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="input-base"
                />
                <input
                   type="number"
@@ -72,7 +72,7 @@ export default async function Home({
                   placeholder="Preço Máx."
                   defaultValue={searchParams?.maxPrice || ''}
                   step="0.01"
-                  className="w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="input-base"
                />
                <button
                   type="submit"

@@ -8,9 +8,6 @@ interface LoginModalProps {
    setIsModalOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-const inputClasses =
-   'w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500';
-
 export function LoginModal({ isModalOpen, setIsModalOpen }: LoginModalProps) {
    const handleClose = () => setIsModalOpen(false);
    const handleLoginUserAction = async (formData: FormData) => {
@@ -47,7 +44,7 @@ export function LoginModal({ isModalOpen, setIsModalOpen }: LoginModalProps) {
                   type="email"
                   id="login-email"
                   name="email"
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>
@@ -62,7 +59,7 @@ export function LoginModal({ isModalOpen, setIsModalOpen }: LoginModalProps) {
                   type="password"
                   id="login-password"
                   name="password"
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>

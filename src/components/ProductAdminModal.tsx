@@ -11,9 +11,6 @@ interface ProductAdminModalProps {
    onClose: () => void;
 }
 
-const inputClasses =
-   'w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500';
-
 export default function ProductAdminModal({
    product,
    onClose,
@@ -77,7 +74,7 @@ export default function ProductAdminModal({
                   id="product-name"
                   name="name"
                   defaultValue={name}
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>
@@ -93,7 +90,7 @@ export default function ProductAdminModal({
                   id="product-price"
                   name="price"
                   defaultValue={price}
-                  className={inputClasses}
+                  className="input-base"
                   step="0.01"
                   required
                />
@@ -110,7 +107,7 @@ export default function ProductAdminModal({
                   id="product-image"
                   name="image"
                   defaultValue={image}
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>

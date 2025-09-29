@@ -8,9 +8,6 @@ interface RegisterModalProps {
    setIsModalOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-const inputClasses =
-   'w-full rounded-md border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500';
-
 export function RegisterModal({
    isModalOpen,
    setIsModalOpen,
@@ -62,7 +59,7 @@ export function RegisterModal({
                   type="text"
                   id="name"
                   name="name"
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>
@@ -74,7 +71,7 @@ export function RegisterModal({
                   type="email"
                   id="email"
                   name="email"
-                  className={inputClasses}
+                  className="input-base"
                   required
                />
             </div>
@@ -86,7 +83,7 @@ export function RegisterModal({
                   type="password"
                   id="password"
                   name="password"
-                  className={inputClasses}
+                  className="input-base"
                   required
                   minLength={8}
                />
@@ -101,7 +98,7 @@ export function RegisterModal({
                   name="phone"
                   onInput={handlePhoneInput}
                   maxLength={15}
-                  className={`${inputClasses}`}
+                  className="input-base"
                   required
                />
             </div>
@@ -115,7 +112,7 @@ export function RegisterModal({
                   name="document"
                   onInput={handleDocumentInput}
                   maxLength={14}
-                  className={`${inputClasses}`}
+                  className="input-base"
                   required
                />
             </div>

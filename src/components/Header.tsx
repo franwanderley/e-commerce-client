@@ -8,6 +8,7 @@ import { RegisterModal } from './RegisterModal';
 import CartModal from './CartModal';
 import { ShoppingCart } from '../../public/ShoppingCart';
 import { UserAuth } from '@/types/UserAuth';
+import { Person } from '../../public/Person';
 
 
 export default function Header() {
@@ -41,7 +42,7 @@ export default function Header() {
                         onClick={() => setIsCartModalOpen(true)}
                         className="relative cursor-pointer text-gray-600 transition-colors hover:text-gray-900"
                      >
-                        <ShoppingCart className="h-6 w-6" />
+                        <ShoppingCart className="align-middle h-7 w-7" />
                         {totalItems > 0 && (
                            <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs text-white">
                               {totalItems}
@@ -70,7 +71,9 @@ export default function Header() {
                            </li>
                         )}
                         <li>
-                           Admin
+                           <Person className="align-middle h-7 w-7" />
+                        </li>
+                        <li>
                            <button
                               onClick={handleLogout}
                               className="cursor-pointer rounded-md bg-red-600 px-4 py-2 text-white transition-colors hover:bg-red-700"

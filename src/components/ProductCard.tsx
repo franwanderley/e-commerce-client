@@ -29,7 +29,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
          </div>
          <div className="p-4">
             <h2 className="mb-2 text-xl font-semibold">{product.name}</h2>
-            <p className="font-bold text-gray-700">
+            <p className="font-bold">
                {product.price.toLocaleString('pt-BR', {
                   style: 'currency',
                   currency: 'BRL',
