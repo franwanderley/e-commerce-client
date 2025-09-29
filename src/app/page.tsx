@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { getAllProducts } from '../service/api';
-import { Product } from '@/types/Product';
 import { ProductCard } from '@/components/ProductCard';
 
 interface SearchProps {
@@ -27,10 +26,7 @@ export default async function Home({
       maxPrice: searchParams?.maxPrice ? Number(searchParams.maxPrice) : undefined,
    };
 
-   const { data: products, count } = (await getAllProducts(filters)) as {
-      data: Product[];
-      count: number;
-   };
+   const { data: products, count } = await getAllProducts(filters);
    const totalPages = Math.ceil(count / limit);
 
    const buildPageUrl = (page: number) => {

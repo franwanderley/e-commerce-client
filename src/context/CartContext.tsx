@@ -42,6 +42,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
          setCart(shoppingCart.products);
          setCartId(shoppingCart.id);
       } catch (error) {
+         showToast(error instanceof Error
+            ? error.message
+            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+         'error');
          console.error('Falha ao buscar carrinho:', error);
       }
    };
@@ -67,9 +71,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             setCartId(newCart.id);
          }
       } catch (error) {
+         showToast(error instanceof Error
+            ? error.message
+            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+         'error');
          console.error('Falha ao sincronizar carrinho:', error);
       }
-   }, [userAuth, cartId]);
+   }, [userAuth, cartId, showToast]);
 
    const addToCart = useCallback(
       (product: Product) => {

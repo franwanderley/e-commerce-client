@@ -37,7 +37,12 @@ export const apiFetch = async (endpoint: string, options: OptionsRequest) => {
    }
 };
 
-export const getAllProducts = async (filter: FilterProduct) => {
+export const getAllProducts = async (
+   filter: FilterProduct
+): Promise<{
+   data: Product[];
+   count: number;
+}> => {
    const queryParams = new URLSearchParams();
    Object.entries(filter).forEach(([key, value]) => {
       if (value !== undefined && value !== null) {
@@ -105,7 +110,7 @@ export const getShoppingCart = async (userId: string, token: string) => {
 };
 
 export const createShoppingCart = async (
-   data: { userId: string; productIds: string[], isFinish: boolean },
+   data: ShoppingCart,
    token: string
 ) => {
    return apiFetch('/shopping-carts', {
@@ -119,7 +124,7 @@ export const createShoppingCart = async (
 
 export const updateShoppingCart = async (
    id: string,
-   data: { productIds: string[], userId: string, isFinish: boolean },
+   data: ShoppingCart,
    token: string
 ) => {
    return apiFetch(`/shopping-carts/${id}`, {
