@@ -3,6 +3,7 @@
 import { Product } from '@/types/Product';
 import {
    createShoppingCart,
+   finishShoppingCart,
    getShoppingCart,
    updateShoppingCart,
 } from '@/service/api';
@@ -100,15 +101,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
    const finishCart = async () => {
       if (!userAuth || !cartId) return;
-      const { id: userId, access_token } = userAuth;
-      const productIds = cart.reduce<string[]>((ids, item) => item.id ? [...ids, item.id] : ids, []);
-      
+      const { access_token } = userAuth;
       try {
-         await updateShoppingCart(
-            cartId,
-            { userId, productIds, isFinish: true },
-            access_token
-         );
+         await finishShoppingCart(cartId, access_token)
          setCart([]);
          showToast('Compra finalizada com sucesso!', 'success');
          setCartId(null);

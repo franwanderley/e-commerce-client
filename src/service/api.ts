@@ -2,7 +2,6 @@
 
 import { FilterProduct } from '@/types/FilterProduct';
 import { Product } from '@/types/Product';
-import { ShoppingCart } from '@/types/ShoppingCart';
 import { User } from '@/types/User';
 
 export interface OptionsRequest extends RequestInit {
@@ -133,5 +132,15 @@ export const updateShoppingCart = async (
          Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(data),
+   });
+};
+
+export const finishShoppingCart = async (id: string, token: string) => {
+   return apiFetch(`/shopping-carts/${id}/finish`, {
+      method: 'PATCH',
+      headers: {
+         Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ isFinish: true }),
    });
 };
