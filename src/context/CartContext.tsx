@@ -42,10 +42,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
          setCart(shoppingCart.products);
          setCartId(shoppingCart.id);
       } catch (error) {
-         showToast(error instanceof Error
-            ? error.message
-            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
-         'error');
          console.error('Falha ao buscar carrinho:', error);
       }
    };
@@ -73,7 +69,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       } catch (error) {
          showToast(error instanceof Error
             ? error.message
-            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+            : 'Ocorreu um erro ao tentar salvar o carrinho. Tente novamente.',
          'error');
          console.error('Falha ao sincronizar carrinho:', error);
       }

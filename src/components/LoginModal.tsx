@@ -16,7 +16,6 @@ export function LoginModal({
    onSwitchToRegister,
 }: LoginModalProps) {
    const { showToast } = useToast();
-   const handleClose = () => setIsModalOpen(false);
    const handleLoginUserAction = async (formData: FormData) => {
       try {
          const email = formData.get('email') as string;
@@ -25,7 +24,7 @@ export function LoginModal({
          const response = await loginUser(email, password);
          localStorage.setItem('authToken', JSON.stringify(response));
          showToast('Login realizado com sucesso!', 'success');
-         handleClose();
+         window.location.reload();
       } catch (error) {
          console.error('Erro ao fazer login:', error);
          showToast(

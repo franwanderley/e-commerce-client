@@ -110,7 +110,7 @@ export const getShoppingCart = async (userId: string, token: string) => {
 };
 
 export const createShoppingCart = async (
-   data: ShoppingCart,
+   data: { userId: string; productIds: string[]; isFinish: boolean },
    token: string
 ) => {
    return apiFetch('/shopping-carts', {
@@ -124,7 +124,7 @@ export const createShoppingCart = async (
 
 export const updateShoppingCart = async (
    id: string,
-   data: ShoppingCart,
+   data: { productIds: string[]; userId: string; isFinish: boolean },
    token: string
 ) => {
    return apiFetch(`/shopping-carts/${id}`, {

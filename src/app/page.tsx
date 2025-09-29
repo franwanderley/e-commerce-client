@@ -9,7 +9,6 @@ interface SearchProps {
    maxPrice?: string;
 }
 
-
 export default async function Home({
    searchParams,
 }: {
@@ -22,8 +21,12 @@ export default async function Home({
       page: currentPage,
       limit,
       name: searchParams?.name,
-      minPrice: searchParams?.minPrice ? Number(searchParams.minPrice) : undefined,
-      maxPrice: searchParams?.maxPrice ? Number(searchParams.maxPrice) : undefined,
+      minPrice: searchParams?.minPrice
+         ? Number(searchParams.minPrice)
+         : undefined,
+      maxPrice: searchParams?.maxPrice
+         ? Number(searchParams.maxPrice)
+         : undefined,
    };
 
    const { data: products, count } = await getAllProducts(filters);
@@ -36,17 +39,25 @@ export default async function Home({
             if (value !== undefined) currentParams[key] = value;
          });
       }
-      const params = new URLSearchParams(currentParams as Record<string, string>);
+      const params = new URLSearchParams(
+         currentParams as Record<string, string>
+      );
       params.set('page', String(page));
       return `/?${params.toString()}`;
    };
 
    return (
       <main className="container mx-auto p-4">
-         <h1 className="text-3xl font-bold text-center mb-8">Nossos Produtos</h1>
+         <h1 className="mb-8 text-center text-3xl font-bold">
+            Nossos Produtos
+         </h1>
 
          <div className="mb-8 p-4 shadow-md">
-            <form action="/" method="GET" className="grid grid-cols-1 gap-4 md:grid-cols-4">
+            <form
+               action="/"
+               method="GET"
+               className="grid grid-cols-1 gap-4 md:grid-cols-5"
+            >
                <input
                   type="text"
                   name="name"
@@ -76,17 +87,25 @@ export default async function Home({
                >
                   Filtrar
                </button>
+               <Link
+                  href="/"
+                  className="flex w-full cursor-pointer items-center justify-center rounded-md bg-gray-600 py-2 text-white transition-colors hover:bg-gray-700"
+               >
+                  Limpar Filtro
+               </Link>
             </form>
          </div>
 
-         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {products.map((product) => <ProductCard key={product.id} product={product} />)}
+         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+            {products.map((product) => (
+               <ProductCard key={product.id} product={product} />
+            ))}
          </div>
 
-         <nav className="flex justify-center items-center gap-4 mt-8">
+         <nav className="mt-8 flex items-center justify-center gap-4">
             <Link
                href={buildPageUrl(currentPage > 1 ? currentPage - 1 : 1)}
-               className={`px-4 py-2 border rounded ${currentPage <= 1 ? 'bg-gray-300 text-gray-400 cursor-not-allowed' : 'bg-white hover:bg-gray-50'}`}
+               className={`rounded border px-4 py-2 text-gray-700 ${currentPage <= 1 ? 'cursor-not-allowed bg-gray-100' : 'cursor-pointer bg-white hover:bg-gray-50'}`}
                aria-disabled={currentPage <= 1}
             >
                Anterior
@@ -97,8 +116,10 @@ export default async function Home({
             </span>
 
             <Link
-               href={buildPageUrl(currentPage < totalPages ? currentPage + 1 : totalPages)}
-               className={`px-4 py-2 border rounded ${currentPage >= totalPages ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white hover:bg-gray-50'}`}
+               href={buildPageUrl(
+                  currentPage < totalPages ? currentPage + 1 : totalPages
+               )}
+               className={`rounded border px-4 py-2 text-gray-700 ${currentPage >= totalPages ? 'cursor-not-allowed bg-gray-100' : 'cursor-pointer bg-white hover:bg-gray-50'}`}
                aria-disabled={currentPage >= totalPages}
             >
                Próxima
