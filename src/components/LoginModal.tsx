@@ -2,6 +2,7 @@ import { loginUser } from '@/service/api';
 import { Dispatch, SetStateAction } from 'react';
 import { SubmitButton } from './SubmitButton';
 import Modal from './Modal';
+import { useToast } from '@/context/ToastContext';
 
 interface LoginModalProps {
    isModalOpen: boolean;
@@ -14,6 +15,7 @@ export function LoginModal({
    setIsModalOpen,
    onSwitchToRegister,
 }: LoginModalProps) {
+   const { showToast } = useToast();
    const handleClose = () => setIsModalOpen(false);
    const handleLoginUserAction = async (formData: FormData) => {
       try {
@@ -21,15 +23,16 @@ export function LoginModal({
          const password = formData.get('password') as string;
 
          const response = await loginUser(email, password);
-         localStorage.setItem('authToken', JSON.stringify(response)); 
-         alert('Login realizado com sucesso!');
+         localStorage.setItem('authToken', JSON.stringify(response));
+         showToast('Login realizado com sucesso!', 'success');
          handleClose();
       } catch (error) {
          console.error('Erro ao fazer login:', error);
-         alert(
+         showToast(
             error instanceof Error
                ? error.message
-               : 'Ocorreu um erro ao tentar entrar. Tente novamente.'
+               : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+            'error'
          );
       }
    };

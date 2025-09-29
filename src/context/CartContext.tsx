@@ -16,6 +16,7 @@ import {
    useMemo,
    useEffect,
 } from 'react';
+import { useToast } from './ToastContext';
 
 interface CartContextType {
    cart: Product[];
@@ -32,6 +33,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
    const [cart, setCart] = useState<Product[]>([]);
    const [cartId, setCartId] = useState<string | null>(null);
    const [userAuth, setUserAuth] = useState<UserAuth | null>(null);
+   const { showToast } = useToast();
 
    const fetchCart = async (userId: string, token: string) => {
       try {
@@ -72,22 +74,20 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
    const addToCart = useCallback(
       (product: Product) => {
          if (!userAuth) {
-            alert(
-               'Você precisa estar logado para adicionar produtos ao carrinho.'
-            );
+            showToast('Você precisa estar logado para adicionar produtos ao carrinho.','error');
             return;
          }
          setCart((prevCart) => {
             const existingItem = prevCart.find((item) => item.id === product.id);
             if (existingItem) {
-               alert(`${product.name} já está no carrinho.`);
+               showToast(`${product.name} já está no carrinho.`);
                return prevCart;
             }
             return [...prevCart, product];
          });
-         alert(`${product.name} foi adicionado ao carrinho!`); // TODO: Melhorar isso com um toast
+         showToast(`${product.name} foi adicionado ao carrinho!`, 'success');
       },
-      [userAuth]
+      [userAuth, showToast]
    );
 
    const removeFromCart = (productId: string) => {
@@ -106,11 +106,14 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
             access_token
          );
          setCart([]);
-         alert('Compra finalizada com sucesso!');
+         showToast('Compra finalizada com sucesso!', 'success');
          setCartId(null);
       } catch (error) {
          console.error('Falha ao finalizar compra:', error);
-         alert('Erro ao finalizar compra. Tente novamente.');
+         showToast(error instanceof Error
+            ? error.message
+            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+         'error');
       }
    };
 

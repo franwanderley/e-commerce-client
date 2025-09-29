@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/CartContext";
+import { ToastProvider } from '@/context/ToastContext';
 
 const geistSans = Geist({
    variable: "--font-geist-sans",
@@ -28,13 +29,15 @@ export default function RootLayout({
    return (
       <html lang="pt-BR">
          <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-gray-50`}>
-            <CartProvider>
-               <Header />
-               <div className="flex-grow">
-                  {children}
-               </div>
-               <Footer />
-            </CartProvider>
+            <ToastProvider>
+               <CartProvider>
+                  <Header />
+                  <div className="flex-grow">
+                     {children}
+                  </div>
+                  <Footer />
+               </CartProvider>
+            </ToastProvider>
          </body>
       </html>
    );

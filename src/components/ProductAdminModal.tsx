@@ -5,6 +5,7 @@ import { Product } from '@/types/Product';
 import { createProduct, updateProduct } from '@/service/api';
 import Modal from './Modal';
 import { SubmitButton } from './SubmitButton';
+import { useToast } from '@/context/ToastContext';
 
 interface ProductAdminModalProps {
    product: Product | null;
@@ -18,7 +19,7 @@ export default function ProductAdminModal({
    const [name, setName] = useState('');
    const [price, setPrice] = useState('');
    const [image, setImage] = useState('');
-
+   const { showToast } = useToast();
 
    const handleSubmit = async (formData: FormData) => {
       const data = JSON.parse(localStorage.getItem('authToken') || '{}');
@@ -33,18 +34,19 @@ export default function ProductAdminModal({
       try {
          if (product && product.id) {
             await updateProduct(product.id, productData, data.access_token);
-            alert('Produto atualizado com sucesso!');
+            showToast('Produto atualizado com sucesso!', 'success');
          } else {
             await createProduct(productData, data.access_token);
-            alert('Produto criado com sucesso!');
+            showToast('Produto criado com sucesso!', 'success');
          }
          onClose();
       } catch (error) {
          console.error('Falha ao salvar produto:', error);
-         alert(
+         showToast(
             error instanceof Error
                ? error.message
-               : 'Ocorreu um erro ao tentar entrar. Tente novamente.'
+               : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+            'error'
          );
       }
    };

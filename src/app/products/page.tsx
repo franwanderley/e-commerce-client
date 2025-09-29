@@ -6,11 +6,13 @@ import { getAllProducts, deleteProduct } from '@/service/api';
 import withAuth from '@/service/withAuth';
 import ProductTable from '@/components/ProductTable';
 import ProductAdminModal from '@/components/ProductAdminModal';
+import { useToast } from '@/context/ToastContext';
 
 function ProductsPage() {
    const [products, setProducts] = useState<Product[]>([]);
    const [isModalOpen, setIsModalOpen] = useState(false);
    const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+   const { showToast } = useToast();
 
    const fetchProducts = async () => {
       try {
@@ -18,7 +20,7 @@ function ProductsPage() {
          setProducts(data);
       } catch (error) {
          console.error('Falha ao buscar produtos:', error);
-         alert('Não foi possível carregar os produtos.');
+         showToast('Não foi possível carregar os produtos.', 'error');
       }
    };
 
@@ -39,11 +41,14 @@ function ProductsPage() {
 
          try {
             await deleteProduct(productId, data.access_token);
-            alert('Produto excluído com sucesso!');
+            showToast('Produto excluído com sucesso!', 'success');
             fetchProducts();
          } catch (error) {
             console.error('Falha ao excluir produto:', error);
-            alert('Ocorreu um erro ao excluir o produto.');
+            showToast(error instanceof Error
+               ? error.message
+               : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+            'error');
          }
       }
    };

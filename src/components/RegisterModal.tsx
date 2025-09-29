@@ -2,6 +2,7 @@ import { registerUser } from '@/service/api';
 import { FormEvent, Dispatch, SetStateAction } from 'react';
 import { SubmitButton } from './SubmitButton';
 import Modal from './Modal';
+import { useToast } from '@/context/ToastContext';
 
 interface RegisterModalProps {
    isModalOpen: boolean;
@@ -14,6 +15,7 @@ export function RegisterModal({
    setIsModalOpen,
    onSwitchToLogin,
 }: RegisterModalProps) {
+   const { showToast } = useToast();
    const handleClose = () => setIsModalOpen(false);
    const handleRegisterUserAction = async (formData: FormData) => {
       try {
@@ -24,11 +26,14 @@ export function RegisterModal({
          const document = formData.get('document') as string;
 
          await registerUser({ name, email, password, phone, document });
-         alert('Cadastro simulado com sucesso! Verifique seu email');
+         showToast('Cadastro realizado com sucesso! Verifique seu email.', 'success');
          handleClose();
       } catch (error) {
          console.error('Erro ao registrar usuário:', error);
-         alert('Ocorreu um erro ao tentar cadastrar. Tente novamente.');
+         showToast(error instanceof Error
+            ? error.message
+            : 'Ocorreu um erro ao tentar entrar. Tente novamente.',
+         'error');
       }
    };
 
