@@ -25,6 +25,16 @@ export default function Header() {
       window.location.href = '/';
    };
 
+   const handleSwitchToRegister = () => {
+      setIsLoginModalOpen(false);
+      setIsRegisterModalOpen(true);
+   };
+
+   const handleSwitchToLogin = () => {
+      setIsRegisterModalOpen(false);
+      setIsLoginModalOpen(true);
+   };
+
    const navLinks = (
       <>
          <li className="relative">
@@ -137,10 +147,12 @@ export default function Header() {
          <RegisterModal
             isModalOpen={isRegisterModalOpen}
             setIsModalOpen={setIsRegisterModalOpen}
+            onSwitchToLogin={handleSwitchToLogin}
          />
          <LoginModal
             isModalOpen={isLoginModalOpen}
             setIsModalOpen={setIsLoginModalOpen}
+            onSwitchToRegister={handleSwitchToRegister}
          />
          <CartModal isOpen={isCartModalOpen} setIsOpen={setIsCartModalOpen} />
       </header>

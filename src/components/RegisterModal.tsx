@@ -6,11 +6,13 @@ import Modal from './Modal';
 interface RegisterModalProps {
    isModalOpen: boolean;
    setIsModalOpen: Dispatch<SetStateAction<boolean>>;
+   onSwitchToLogin: () => void;
 }
 
 export function RegisterModal({
    isModalOpen,
    setIsModalOpen,
+   onSwitchToLogin,
 }: RegisterModalProps) {
    const handleClose = () => setIsModalOpen(false);
    const handleRegisterUserAction = async (formData: FormData) => {
@@ -118,6 +120,15 @@ export function RegisterModal({
             </div>
             <SubmitButton title="Cadastrar" />
          </form>
+         <p className="mt-4 text-center text-sm text-gray-600">
+            Já tem uma conta?{' '}
+            <button
+               onClick={onSwitchToLogin}
+               className="cursor-pointer font-medium text-blue-600 hover:underline focus:outline-none"
+            >
+               Entrar
+            </button>
+         </p>
       </Modal>
    );
 }
