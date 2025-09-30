@@ -1,6 +1,7 @@
 {
   "name": "e-commerce",
   "version": "0.1.0",
+  "author": "Francisco Wanderly",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

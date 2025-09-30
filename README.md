@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-commerce Full-Stack com Next.js e React
 
-## Getting Started
+## 📖 Sobre o Projeto
 
-First, run the development server:
+Este é um projeto de e-commerce completo, construído com uma arquitetura moderna usando Next.js e React. A plataforma permite que usuários naveguem por um catálogo de produtos, apliquem filtros, gerenciem um carrinho de compras e realizem autenticação.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+O projeto foi desenvolvido com foco na separação de responsabilidades, utilizando Componentes de Servidor (RSC) para renderização e busca de dados no lado do servidor, e Componentes de Cliente para interatividade, garantindo uma experiência de usuário rápida e fluida.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### ✨ Funcionalidades Principais
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Catálogo de Produtos**: Listagem de produtos com paginação e busca de dados no servidor.
+- **Filtragem Avançada**: Filtros por nome e faixa de preço.
+- **Autenticação de Usuários**: Modais para cadastro e login.
+- **Carrinho de Compras**: Adicionar, remover e visualizar itens no carrinho, com estado gerenciado por Context API.
+- **Painel de Administrador**:
+  - Rota protegida (`/products`) para gerenciamento de produtos.
+  - Operações de CRUD (Criar, Ler, Atualizar, Deletar) para produtos.
+- **Notificações (Toasts)**: Feedback visual para ações do usuário (ex: login, adição ao carrinho, erros).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🚀 Tecnologias Utilizadas
 
-To learn more about Next.js, take a look at the following resources:
+A seguir estão as principais tecnologias e ferramentas usadas na construção deste projeto:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Frontend
+- **React 18**: Biblioteca principal para a construção da interface.
+- **Next.js 14+ (App Router)**: Framework React com renderização no servidor (SSR), componentes de servidor (RSC) e Server Actions.
+- **TypeScript**: Para tipagem estática e um desenvolvimento mais seguro.
+- **Tailwind CSS**: Framework de estilização utilitária para um design rápido e responsivo.
+- **Context API**: Para gerenciamento de estado global (Carrinho e Toasts).
+- **React Hot Toast**: Para exibir notificações (toasts) de forma elegante.
+- **Fetch API**: Para comunicação com o backend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Backend (API Externa)
+- O frontend consome uma API RESTful externa para todas as operações de dados (produtos, usuários, autenticação, etc.).
 
-## Deploy on Vercel
+### Ferramentas de Desenvolvimento
+- **NPM**: Gerenciador de pacotes do Node.js.
+- **ESLint**: Para garantir a qualidade e a padronização do código.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💻 Como Usar no seu PC
+
+Siga as instruções abaixo para configurar e executar o projeto em seu ambiente local.
+
+### Pré-requisitos
+
+Antes de começar, certifique-se de ter as seguintes ferramentas instaladas:
+*   **Node.js** (versão 18.17 ou superior)
+*   **NPM** ou **Yarn**
+*   Um editor de código, como o **Visual Studio Code**.
+
+### Instalação e Execução
+
+1.  **Clone o repositório:**
+    ```bash
+    git clone https://github.com/franwanderley/e-commerce-client.git
+    cd e-commerce
+    ```
+
+2.  **Instale as dependências:**
+    ```bash
+    npm install
+    ```
+
+3.  **Configure as variáveis de ambiente:**
+    Crie um arquivo chamado `.env.local` na raiz do projeto e adicione a URL da sua API de backend. O arquivo `src/service/api.ts` espera por esta variável.
+
+    ```env
+    REACT_APP_API_URL=http://localhost:8080
+    ```
+    *Substitua `http://localhost:8080` pela URL real da sua API, caso seja diferente.*
+
+4.  **Inicie o servidor de desenvolvimento:**
+    ```bash
+    npm run dev
+    ```
+
+5.  **Acesse a aplicação:**
+    Abra seu navegador e acesse http://localhost:3000.
+
+A aplicação estará rodando em modo de desenvolvimento, com recarregamento automático (hot-reloading) ao salvar alterações nos arquivos.
