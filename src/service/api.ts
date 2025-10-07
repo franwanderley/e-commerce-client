@@ -4,7 +4,7 @@ import { FilterProduct } from '@/types/FilterProduct';
 import { Product } from '@/types/Product';
 import { User } from '@/types/User';
 
-export interface OptionsRequest extends RequestInit {
+interface OptionsRequest extends RequestInit {
    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'OPTIONS';
 }
 

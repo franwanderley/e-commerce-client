@@ -150,8 +150,8 @@ export default function Header() {
             onSwitchToLogin={handleSwitchToLogin}
          />
          <LoginModal
-            isModalOpen={isLoginModalOpen}
-            setIsModalOpen={setIsLoginModalOpen}
+            isOpen={isLoginModalOpen}
+            setIsOpen={setIsLoginModalOpen}
             onSwitchToRegister={handleSwitchToRegister}
          />
          <CartModal isOpen={isCartModalOpen} setIsOpen={setIsCartModalOpen} />

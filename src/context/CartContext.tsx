@@ -19,7 +19,7 @@ import {
 } from 'react';
 import { useToast } from './ToastContext';
 
-interface CartContextType {
+type CartContextType = {
    cart: Product[];
    addToCart: (product: Product) => void;
    removeFromCart: (productId: string) => void;

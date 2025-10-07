@@ -1,18 +1,16 @@
 import { loginUser } from '@/service/api';
-import { Dispatch, SetStateAction } from 'react';
 import { SubmitButton } from './SubmitButton';
 import Modal from './Modal';
 import { useToast } from '@/context/ToastContext';
+import { ModalCommonProps } from '@/types/ModalCommonProps';
 
-interface LoginModalProps {
-   isModalOpen: boolean;
-   setIsModalOpen: Dispatch<SetStateAction<boolean>>;
+type LoginModalProps = ModalCommonProps &{
    onSwitchToRegister: () => void;
 }
 
 export function LoginModal({
-   isModalOpen,
-   setIsModalOpen,
+   isOpen,
+   setIsOpen,
    onSwitchToRegister,
 }: LoginModalProps) {
    const { showToast } = useToast();
@@ -37,7 +35,7 @@ export function LoginModal({
    };
 
    return (
-      <Modal isOpen={isModalOpen} setIsOpen={setIsModalOpen}>
+      <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
          <h2 className="mb-4 text-center text-2xl font-bold">Entrar</h2>
          <form action={handleLoginUserAction}>
             <div className="mb-4">

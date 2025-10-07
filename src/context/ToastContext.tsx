@@ -5,7 +5,7 @@ import { Toaster, toast } from 'react-hot-toast';
 
 type ToastType = 'success' | 'error' | 'default';
 
-interface ToastContextType {
+type ToastContextType = {
    showToast: (message: string, type?: ToastType) => void;
 }
 

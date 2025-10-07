@@ -7,15 +7,15 @@ import Modal from './Modal';
 import { SubmitButton } from './SubmitButton';
 import { useToast } from '@/context/ToastContext';
 
-interface ProductAdminModalProps {
+type ProductModalProps = {
    product: Product | null;
    onClose: () => void;
 }
 
-export default function ProductAdminModal({
+export default function ProductModal({
    product,
    onClose,
-}: ProductAdminModalProps) {
+}: ProductModalProps) {
    const [name, setName] = useState('');
    const [price, setPrice] = useState('');
    const [image, setImage] = useState('');

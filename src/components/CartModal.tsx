@@ -2,15 +2,10 @@
 
 import { useCart } from '@/context/CartContext';
 import Modal from './Modal';
-import { Dispatch, SetStateAction } from 'react';
 import { Delete } from '../../public/Delete';
+import { ModalCommonProps } from '@/types/ModalCommonProps';
 
-interface CartModalProps {
-   isOpen: boolean;
-   setIsOpen: Dispatch<SetStateAction<boolean>>;
-}
-
-export default function CartModal({ isOpen, setIsOpen }: CartModalProps) {
+export default function CartModal({ isOpen, setIsOpen }: ModalCommonProps) {
    const { cart, removeFromCart, totalPrice, finishCart } = useCart();
 
    return (

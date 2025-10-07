@@ -1,8 +1,7 @@
-import { ReactNode, Dispatch, SetStateAction } from 'react';
+import { ModalCommonProps } from '@/types/ModalCommonProps';
+import { ReactNode } from 'react';
 
-interface ModalProps {
-   isOpen: boolean;
-   setIsOpen: Dispatch<SetStateAction<boolean>>;
+type ModalProps = ModalCommonProps & {
    children: ReactNode;
 }
 

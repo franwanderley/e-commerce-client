@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getAllProducts } from '../service/api';
 import { ProductCard } from '@/components/ProductCard';
 
-interface SearchProps {
+type SearchProps = {
    page?: string;
    name?: string;
    minPrice?: string;

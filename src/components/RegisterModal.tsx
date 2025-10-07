@@ -4,7 +4,7 @@ import { SubmitButton } from './SubmitButton';
 import Modal from './Modal';
 import { useToast } from '@/context/ToastContext';
 
-interface RegisterModalProps {
+type RegisterModalProps = {
    isModalOpen: boolean;
    setIsModalOpen: Dispatch<SetStateAction<boolean>>;
    onSwitchToLogin: () => void;

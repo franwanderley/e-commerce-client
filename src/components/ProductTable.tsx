@@ -2,7 +2,7 @@ import { Product } from '@/types/Product';
 import { Delete } from '../../public/Delete';
 import { Edit } from '../../public/Edit';
 
-interface ProductTableProps {
+type ProductTableProps = {
    products: Product[];
    onEdit: (product: Product) => void;
    onDelete: (productId: string) => void;

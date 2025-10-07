@@ -1,5 +1,5 @@
 export type FilterProduct = {
-  name?: string;
+   name?: string;
    minPrice?: number;
    maxPrice?: number;
    page: number;
