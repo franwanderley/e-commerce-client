@@ -80,5 +80,8 @@ Antes de começar, certifique-se de ter as seguintes ferramentas instaladas:
 
 5.  **Acesse a aplicação:**
     Abra seu navegador e acesse http://localhost:3000.
-
 A aplicação estará rodando em modo de desenvolvimento, com recarregamento automático (hot-reloading) ao salvar alterações nos arquivos.
+
+Ou acesse https://e-commerce-client-coral.vercel.app/ alguns login para testar: 
+Admin alice12@yopmail.com, senha: 12345678
+User kauan31@gmail.com, senha: 12345678
