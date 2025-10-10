@@ -5,7 +5,7 @@ import { Product } from '@/types/Product';
 import { getAllProducts, deleteProduct } from '@/service/api';
 import withAuth from '@/service/withAuth';
 import ProductTable from '@/components/ProductTable';
-import ProductAdminModal from '@/components/ProductAdminModal';
+import ProductModal from '@/components/ProductModal';
 import { useToast } from '@/context/ToastContext';
 
 function ProductsPage() {
@@ -79,7 +79,7 @@ function ProductsPage() {
             onDelete={handleDelete}
          />
          {isModalOpen && (
-            <ProductAdminModal
+            <ProductModal
                product={editingProduct}
                onClose={handleModalClose}
             />
