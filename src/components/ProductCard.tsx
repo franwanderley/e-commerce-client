@@ -10,7 +10,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
    return (
       <div
          key={product.id}
-         className="group relative overflow-hidden rounded-lg border shadow-lg transition-shadow duration-300 hover:shadow-xl"
+         className="group relative overflow-hidden rounded-lg border shadow-lg border-zinc-100 transition-shadow"
       >
          <div className="relative">
             <img
@@ -18,17 +18,18 @@ export const ProductCard = ({ product }: { product: Product }) => {
                alt={product.name}
                className="h-48 w-full object-cover"
             />
-            <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-40 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="flex items-center justify-center mt-[-20px]">
                <button
                   onClick={() => addToCart(product)}
-                  className="cursor-pointer rounded-full bg-white p-2 text-gray-800 hover:bg-gray-200"
+                  className="cursor-pointer rounded-full flex p-2 text-zinc-900 bg-zinc-300 hover:bg-zinc-100"
                >
-                  <AddShoppingCart className="h-6 w-6" />
+                  <AddShoppingCart className="h-5 w-5 mr-2 align-middle" />
+                  Add to Cart
                </button>
             </div>
          </div>
          <div className="p-4">
-            <h2 className="mb-2 text-xl font-semibold">{product.name}</h2>
+            <p className="mb-2 text-xl font-medium capitalize">{product.name}</p>
             <p className="font-bold">
                {product.price.toLocaleString('pt-BR', {
                   style: 'currency',
