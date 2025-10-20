@@ -113,7 +113,7 @@ export default function Header() {
    return (
       <header className="sticky top-0 z-40 bg-zinc-100 shadow-md">
          <div className="container mx-auto flex items-center justify-between px-4 py-4">
-            <Link href="/" className="text-2xl font-bold text-gray-800">
+            <Link href="/" className="text-2xl font-bold text-zinc-900">
                E-Commerce
             </Link>
             <nav className="hidden md:block">

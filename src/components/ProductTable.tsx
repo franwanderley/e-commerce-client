@@ -15,8 +15,8 @@ export default function ProductTable({
 }: ProductTableProps) {
    return (
       <div className="overflow-x-auto rounded-lg border shadow-md">
-         <table className="w-full text-left text-sm text-gray-600">
-            <thead className="bg-gray-100 text-xs text-gray-700 uppercase">
+         <table className="w-full text-left text-sm text-zinc-800">
+            <thead className="bg-zinc-100 text-xs text-zinc-900 uppercase">
                <tr>
                   <th scope="col" className="px-6 py-3">
                      Nome do Produto
@@ -33,11 +33,11 @@ export default function ProductTable({
                {products.map((product) => (
                   <tr
                      key={product.id}
-                     className="border-b bg-white hover:bg-gray-50"
+                     className="border-b bg-zinc-100 hover:bg-zinc-50"
                   >
                      <th
                         scope="row"
-                        className="px-6 py-4 font-medium whitespace-nowrap text-gray-900"
+                        className="px-6 py-4 font-medium whitespace-nowrap text-zinc-900"
                      >
                         {product.name}
                      </th>

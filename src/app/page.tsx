@@ -1,18 +1,12 @@
 import Link from 'next/link';
 import { getAllProducts } from '../service/api';
 import { ProductCard } from '@/components/ProductCard';
-
-type SearchProps = {
-   page?: string;
-   name?: string;
-   minPrice?: string;
-   maxPrice?: string;
-}
+import { FilterProduct } from '@/components/FilterProduct';
 
 export default async function Home({
    searchParams,
 }: {
-   searchParams?: SearchProps;
+   searchParams?: Record<string, string>;
 }) {
    const currentPage = Number(searchParams?.page) || 1;
    const limit = 8;
@@ -52,49 +46,7 @@ export default async function Home({
             Nossos Produtos
          </h1>
 
-         <div className="mb-8 p-4 shadow-md">
-            <form
-               action="/"
-               method="GET"
-               className="grid grid-cols-1 gap-4 md:grid-cols-5"
-            >
-               <input
-                  type="text"
-                  name="name"
-                  placeholder="Nome do produto"
-                  defaultValue={searchParams?.name || ''}
-                  className="input-base"
-               />
-               <input
-                  type="number"
-                  name="minPrice"
-                  placeholder="Preço Mín."
-                  defaultValue={searchParams?.minPrice || ''}
-                  step="0.01"
-                  className="input-base"
-               />
-               <input
-                  type="number"
-                  name="maxPrice"
-                  placeholder="Preço Máx."
-                  defaultValue={searchParams?.maxPrice || ''}
-                  step="0.01"
-                  className="input-base"
-               />
-               <button
-                  type="submit"
-                  className="w-full cursor-pointer rounded-md bg-blue-600 py-2 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
-               >
-                  Filtrar
-               </button>
-               <Link
-                  href="/"
-                  className="flex w-full cursor-pointer items-center justify-center rounded-md bg-gray-600 py-2 text-white transition-colors hover:bg-gray-700"
-               >
-                  Limpar Filtro
-               </Link>
-            </form>
-         </div>
+         <FilterProduct searchParams={searchParams} />
 
          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {products.map((product) => (

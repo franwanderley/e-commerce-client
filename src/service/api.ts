@@ -18,7 +18,7 @@ export const apiFetch = async (endpoint: string, options: OptionsRequest) => {
    try {
       const response = await fetch(url, {
          ...options,
-         cache: 'no-cache',
+         cache: 'default',
          headers,
       });
 
